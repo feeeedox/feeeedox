@@ -72,7 +72,7 @@
   <path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6 10H6v-2h8v2zm4-4H6v-2h12v2z" fill="white" opacity="0.42"/>
 </g>
 <text x="628" y="478" fill="white" fill-opacity="0.42" font-size="24" font-weight="600">PUBLIC REPOSITORIES</text>
-<text fill="white" font-family="Inter" font-size="48" font-weight="bold"><tspan x="596.231" y="530.455">54</tspan></text>
+<text fill="white" font-family="Inter" font-size="48" font-weight="bold"><tspan x="596.231" y="530.455">56</tspan></text>
 </g>
 
 <g id="Frame 1000003125">
@@ -81,40 +81,40 @@
   <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.61.02-.95.05 1.14.85 1.95 2.06 1.95 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" fill="white" opacity="0.42"/>
 </g>
 <text x="1031" y="478" fill="white" fill-opacity="0.42" font-size="24" font-weight="600">FORKS</text>
-<text fill="white" font-family="Inter" font-size="48" font-weight="bold"><tspan x="999.231" y="530.455">5</tspan></text>
+<text fill="white" font-family="Inter" font-size="48" font-weight="bold"><tspan x="999.231" y="530.455">6</tspan></text>
 </g>
 </g>
 
 <g id="Frame 1000003126">
 <g id="Frame 1000003127">
 <text fill="white" font-family="Inter" font-size="24" font-weight="600"><tspan x="178.28" y="706.227">Java</tspan></text>
-<text fill="#b07219" font-family="Inter" font-size="32" font-weight="600"><tspan x="178.486" y="748.136">35.0%</tspan></text>
+<text fill="#b07219" font-family="Inter" font-size="32" font-weight="600"><tspan x="178.486" y="748.136">37.1%</tspan></text>
 <rect x="178" y="761" width="210" height="9" rx="3" fill="white" fill-opacity="0.16"/>
-<rect x="178" y="761" width="44" height="9" rx="3" fill="#b07219"/>
+<rect x="178" y="761" width="46" height="9" rx="3" fill="#b07219"/>
 </g>
 <g id="Frame 1000003128_2">
 <text fill="white" font-family="Inter" font-size="24" font-weight="600"><tspan x="418.28" y="706.227">Vue</tspan></text>
-<text fill="#41b883" font-family="Inter" font-size="32" font-weight="600"><tspan x="418.486" y="748.136">19.7%</tspan></text>
+<text fill="#41b883" font-family="Inter" font-size="32" font-weight="600"><tspan x="418.486" y="748.136">19.0%</tspan></text>
 <rect x="418" y="761" width="210" height="9" rx="3" fill="white" fill-opacity="0.16"/>
-<rect x="418" y="761" width="25" height="9" rx="3" fill="#41b883"/>
+<rect x="418" y="761" width="24" height="9" rx="3" fill="#41b883"/>
 </g>
 <g id="Frame 1000003129">
 <text fill="white" font-family="Inter" font-size="24" font-weight="600"><tspan x="658.28" y="706.227">CSS</tspan></text>
-<text fill="#563d7c" font-family="Inter" font-size="32" font-weight="600"><tspan x="658.486" y="748.136">18.3%</tspan></text>
+<text fill="#563d7c" font-family="Inter" font-size="32" font-weight="600"><tspan x="658.486" y="748.136">17.7%</tspan></text>
 <rect x="658" y="761" width="210" height="9" rx="3" fill="white" fill-opacity="0.16"/>
-<rect x="658" y="761" width="23" height="9" rx="3" fill="#563d7c"/>
+<rect x="658" y="761" width="22" height="9" rx="3" fill="#563d7c"/>
 </g>
 <g id="Frame 1000003130">
 <text fill="white" font-family="Inter" font-size="24" font-weight="600"><tspan x="898.28" y="706.227">JavaScript</tspan></text>
-<text fill="#f1e05a" font-family="Inter" font-size="32" font-weight="600"><tspan x="898.486" y="748.136">15.2%</tspan></text>
+<text fill="#f1e05a" font-family="Inter" font-size="32" font-weight="600"><tspan x="898.486" y="748.136">14.7%</tspan></text>
 <rect x="898" y="761" width="210" height="9" rx="3" fill="white" fill-opacity="0.16"/>
-<rect x="898" y="761" width="19" height="9" rx="3" fill="#f1e05a"/>
+<rect x="898" y="761" width="18" height="9" rx="3" fill="#f1e05a"/>
 </g>
 <g id="Frame 1000003131">
 <text fill="white" font-family="Inter" font-size="24" font-weight="600"><tspan x="1138.28" y="706.227">TypeScript</tspan></text>
-<text fill="#3178c6" font-family="Inter" font-size="32" font-weight="600"><tspan x="1138.49" y="748.136">11.9%</tspan></text>
+<text fill="#3178c6" font-family="Inter" font-size="32" font-weight="600"><tspan x="1138.49" y="748.136">11.5%</tspan></text>
 <rect x="1138" y="761" width="210" height="9" rx="3" fill="white" fill-opacity="0.16"/>
-<rect x="1138" y="761" width="15" height="9" rx="3" fill="#3178c6"/>
+<rect x="1138" y="761" width="14" height="9" rx="3" fill="#3178c6"/>
 </g>
 </g>
 </g>
