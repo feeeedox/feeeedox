@@ -26,66 +26,86 @@ const languageColors = {
 };
 
 async function getGitHubStats() {
-  try {
-    const repos = await octokit.paginate(octokit.repos.listForUser, {
-      username: username,
-      type: 'owner',
-      per_page: 100
-    });
+  const repos = await octokit.paginate(octokit.repos.listForAuthenticatedUser, {
+    visibility: 'all',
+    affiliation: 'owner',
+    per_page: 100
+  });
 
-    console.log(`Found ${repos.length} public owned repositories.`);
+  const publicRepos = repos.filter(repo => !repo.private);
+  const privateRepos = repos.filter(repo => repo.private);
 
-    let totalStars = 0;
-    let totalForks = 0;
-    const languageStats = {};
+  console.log(`Found ${repos.length} repositories.`);
+  console.log(`Public: ${publicRepos.length}`);
+  console.log(`Private: ${privateRepos.length}`);
 
-    for (const repo of repos) {
-      if (repo.fork) continue;
+  let totalStars = 0;
+  let totalForks = 0;
 
-      totalStars += repo.stargazers_count;
-      totalForks += repo.forks_count;
+  const languageStats = {};
 
-      try {
-        const { data: langs } = await octokit.repos.listLanguages({
-          owner: username,
-          repo: repo.name
-        });
-        for (const [lang, bytes] of Object.entries(langs)) {
-          languageStats[lang] = (languageStats[lang] || 0) + bytes;
-        }
-      } catch (e) {
+  for (const repo of repos) {
+    if (repo.fork) continue;
+
+    totalStars += repo.stargazers_count;
+    totalForks += repo.forks_count;
+
+    try {
+      const { data: languages } = await octokit.repos.listLanguages({
+        owner: repo.owner.login,
+        repo: repo.name
+      });
+
+      for (const [language, bytes] of Object.entries(languages)) {
+        languageStats[language] = (languageStats[language] || 0) + bytes;
       }
+    } catch (error) {
+      console.warn(`Could not fetch languages for ${repo.full_name}: ${error.message}`);
     }
-
-    const { data: commitData } = await octokit.search.commits({ q: `author:${username} is:public` });
-    const { data: prData } = await octokit.search.issuesAndPullRequests({ q: `author:${username} type:pr is:public` });
-    const { data: issueData } = await octokit.search.issuesAndPullRequests({ q: `author:${username} type:issue is:public` });
-
-    const sortedLangs = Object.entries(languageStats)
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 5);
-
-    const totalBytes = sortedLangs.reduce((sum, [, bytes]) => sum + bytes, 0);
-
-    const languages = sortedLangs.map(([name, bytes]) => ({
-      name,
-      percentage: ((bytes / totalBytes) * 100).toFixed(1),
-      color: languageColors[name] || languageColors['Default']
-    }));
-
-    return {
-      totalStars,
-      totalForks,
-      totalCommits: commitData.total_count,
-      totalPRs: prData.total_count,
-      totalIssues: issueData.total_count,
-      totalRepos: repos.length,
-      languages
-    };
-  } catch (error) {
-    console.error('Error fetching stats:', error);
-    throw error;
   }
+
+  const [commits, pullRequests, issues] = await Promise.all([
+    octokit.search.commits({
+      q: `author:${username}`,
+      per_page: 1
+    }),
+
+    octokit.search.issuesAndPullRequests({
+      q: `author:${username} type:pr`,
+      per_page: 1
+    }),
+
+    octokit.search.issuesAndPullRequests({
+      q: `author:${username} type:issue`,
+      per_page: 1
+    })
+  ]);
+
+  const sortedLanguages = Object.entries(languageStats)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5);
+
+  const totalBytes = sortedLanguages.reduce(
+    (sum, [, bytes]) => sum + bytes, 0
+  );
+
+  const languages = sortedLanguages.map(([name, bytes]) => ({
+    name,
+    percentage: ((bytes / totalBytes) * 100).toFixed(1),
+    color: languageColors[name] || languageColors.Default
+  }));
+
+  return {
+    totalStars,
+    totalForks,
+    totalCommits: commits.data.total_count,
+    totalPRs: pullRequests.data.total_count,
+    totalIssues: issues.data.total_count,
+    totalRepos: repos.length,
+    publicRepos: publicRepos.length,
+    privateRepos: privateRepos.length,
+    languages
+  };
 }
 
 function formatNumber(num) {
