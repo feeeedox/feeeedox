@@ -38,7 +38,7 @@ It's best to use my **[contact form at fedox.ovh](https://fedox.ovh/contact)** �
 ![](https://img.shields.io/badge/Tools-Fluent-601FDE?style=flat&logo=mozilla&logoColor=white&color=601FDE)
 ![](https://img.shields.io/badge/Tools-TailwindCSS-601FDE?style=flat&logo=tailwindcss&logoColor=white&color=601FDE)
 ![](https://img.shields.io/badge/Cloud-OVH-601FDE?style=flat&logo=ovh&logoColor=white&color=601FDE)
-## 🌟 My *public* GitHub Stats
+## 🌟 My GitHub Stats
 <p align="center">
    <img src="stats.svg" target="_blank" />
 </p>
