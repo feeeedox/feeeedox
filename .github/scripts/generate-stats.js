@@ -2,7 +2,7 @@ const { Octokit } = require('@octokit/rest');
 const fs = require('fs');
 
 const octokit = new Octokit({
-  auth: process.env.GITHUB_TOKEN 
+  auth: process.env.GITHUB_TOKEN
 });
 
 const username = process.env.GITHUB_USERNAME || 'feeeedox';
@@ -13,6 +13,7 @@ const languageColors = {
   'HTML': '#e34c26',
   'CSS': '#563d7c',
   'Java': '#b07219',
+  'Kotlin': '#A97BFF',
   'Dart': '#00B4AB',
   'Vue': '#41b883',
   'Lua': '#000080',
@@ -21,14 +22,14 @@ const languageColors = {
   'C++': '#f34b7d',
   'C#': '#178600',
   'Go': '#00ADD8',
-  'Default': '#B6FF05' 
+  'Default': '#B6FF05'
 };
 
 async function getGitHubStats() {
   try {
     const repos = await octokit.paginate(octokit.repos.listForUser, {
       username: username,
-      type: 'owner', 
+      type: 'owner',
       per_page: 100
     });
 
@@ -39,7 +40,7 @@ async function getGitHubStats() {
     const languageStats = {};
 
     for (const repo of repos) {
-      if (repo.fork) continue; 
+      if (repo.fork) continue;
 
       totalStars += repo.stargazers_count;
       totalForks += repo.forks_count;
@@ -95,7 +96,7 @@ function formatNumber(num) {
 
 function generateSVG(stats) {
   const svgTemplate = fs.readFileSync('stats-template.svg', 'utf8');
-  
+
   let svg = svgTemplate
     .replace(/TOTAL_STARS_VALUE/g, formatNumber(stats.totalStars))
     .replace(/TOTAL_COMMITS_VALUE/g, formatNumber(stats.totalCommits))
@@ -103,19 +104,19 @@ function generateSVG(stats) {
     .replace(/ISSUES_VALUE/g, formatNumber(stats.totalIssues))
     .replace(/TOTAL_REPOS_VALUE/g, formatNumber(stats.totalRepos))
     .replace(/TOTAL_FORKS_VALUE/g, formatNumber(stats.totalForks));
-  
+
   stats.languages.forEach((lang, index) => {
     const i = index + 1;
     svg = svg.replace(`LANGUAGE_${i}_NAME`, lang.name)
              .replace(`LANGUAGE_${i}_PERCENT`, lang.percentage);
 
     svg = svg.replace('#D2712C', lang.color);
-    
+
     const barWidth = Math.round((parseFloat(lang.percentage) / 100) * 125);
     const barRegex = new RegExp(`width="\\d+" height="9" rx="3" fill="#D2712C"`, 'i');
     svg = svg.replace(barRegex, `width="${barWidth}" height="9" rx="3" fill="${lang.color}"`);
   });
-  
+
   return svg;
 }
 
