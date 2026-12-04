@@ -194,7 +194,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </g>
 <g id="Frame 1000003128_2">
 <text fill="white" font-size="24" font-weight="600"><tspan x="418.28" y="706.227">TypeScript</tspan></text>
-<text fill="#3178c6" font-size="32" font-weight="600"><tspan x="418.486" y="748.136">25.6%</tspan></text>
+<text fill="#3178c6" font-size="32" font-weight="600"><tspan x="418.486" y="748.136">25.5%</tspan></text>
 <rect x="418" y="761" width="210" height="9" rx="3" fill="white" fill-opacity="0.16"/>
 <rect x="418" y="761" width="32" height="9" rx="3" fill="#3178c6"/>
 </g>
@@ -212,7 +212,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </g>
 <g id="Frame 1000003131">
 <text fill="white" font-size="24" font-weight="600"><tspan x="1138.28" y="706.227">Kotlin</tspan></text>
-<text fill="#A97BFF" font-size="32" font-weight="600"><tspan x="1138.49" y="748.136">7.8%</tspan></text>
+<text fill="#A97BFF" font-size="32" font-weight="600"><tspan x="1138.49" y="748.136">8.0%</tspan></text>
 <rect x="1138" y="761" width="210" height="9" rx="3" fill="white" fill-opacity="0.16"/>
 <rect x="1138" y="761" width="10" height="9" rx="3" fill="#A97BFF"/>
 </g>
