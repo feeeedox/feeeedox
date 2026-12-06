@@ -1,7 +1,7 @@
 // Adapted from izayl/spotify-box (Apache-2.0).
 const TITLE = '🎧 Soundtrack to my commits';
 const INITIAL_FILE = 'spotify-box.txt';
-const MAX_ROWS = 10;
+const MAX_ROWS = 5;
 const TIME_RANGE = 'short_term';
 const SEGMENTER = new Intl.Segmenter('en', { granularity: 'grapheme' });
 
@@ -31,9 +31,8 @@ function artistRows(artists, tracks) {
 }
 
 function formatRows(rows) {
-  return rows.slice(0, MAX_ROWS).map(({ artist, track }, index) => {
-    const rank = String(index + 1).padStart(2, '0');
-    return `${rank}  ${truncate(artist, 19)} · ${truncate(track, 25)}`;
+  return rows.slice(0, MAX_ROWS).map(({ artist, track }) => {
+    return `• ${truncate(artist, 19)} · ${truncate(track, 25)}`;
   }).join('\n');
 }
 
@@ -110,7 +109,7 @@ async function updateGist(config, content, fetchImpl) {
   const filename = getGistFile(gist.files);
   const description = config.mode === 'artists'
     ? 'My top artists on Spotify · past ~4 weeks (— = no matching top track)'
-    : 'Fuel for the next commit · Top Spotify tracks over the past ~4 weeks';
+    : '🎵 Fuel for my last commits';
   if (filename === TITLE && gist.files[filename].content === content && gist.description === description) {
     console.log('Spotify box is already up to date.');
     return;
