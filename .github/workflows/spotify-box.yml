@@ -1,0 +1,39 @@
+name: Update Spotify Box
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '35 1 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spotify-box
+  cancel-in-progress: false
+
+jobs:
+  update-spotify-box:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Update pinned gist
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          GIST_ID: ${{ secrets.GIST_ID }}
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+          SPOTIFY_BOX_MODE: ${{ vars.SPOTIFY_BOX_MODE }}
+        run: node .github/scripts/spotify-box.js
