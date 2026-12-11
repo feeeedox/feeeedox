@@ -172,7 +172,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6 10H6v-2h8v2zm4-4H6v-2h12v2z" fill="white" opacity="0.42"/>
 </g>
 <text x="628" y="478" fill="white" fill-opacity="0.42" font-size="23" font-weight="500" letter-spacing="0.02em">TOTAL REPOSITORIES</text>
-<text fill="white" font-size="48" font-weight="bold"><tspan x="596.231" y="530.455">159</tspan></text>
+<text fill="white" font-size="48" font-weight="bold"><tspan x="596.231" y="530.455">152</tspan></text>
 </g>
 
 <g id="Frame 1000003125">
@@ -188,7 +188,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <g id="Frame 1000003126">
 <g id="Frame 1000003127">
 <text fill="white" font-size="24" font-weight="600"><tspan x="178.28" y="706.227">Java</tspan></text>
-<text fill="#b07219" font-size="32" font-weight="600"><tspan x="178.486" y="748.136">47.7%</tspan></text>
+<text fill="#b07219" font-size="32" font-weight="600"><tspan x="178.486" y="748.136">47.9%</tspan></text>
 <rect x="178" y="761" width="210" height="9" rx="3" fill="white" fill-opacity="0.16"/>
 <rect x="178" y="761" width="60" height="9" rx="3" fill="#b07219"/>
 </g>
@@ -200,19 +200,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </g>
 <g id="Frame 1000003129">
 <text fill="white" font-size="24" font-weight="600"><tspan x="658.28" y="706.227">JavaScript</tspan></text>
-<text fill="#f1e05a" font-size="32" font-weight="600"><tspan x="658.486" y="748.136">9.8%</tspan></text>
+<text fill="#f1e05a" font-size="32" font-weight="600"><tspan x="658.486" y="748.136">9.6%</tspan></text>
 <rect x="658" y="761" width="210" height="9" rx="3" fill="white" fill-opacity="0.16"/>
 <rect x="658" y="761" width="12" height="9" rx="3" fill="#f1e05a"/>
 </g>
 <g id="Frame 1000003130">
 <text fill="white" font-size="24" font-weight="600"><tspan x="898.28" y="706.227">Vue</tspan></text>
-<text fill="#41b883" font-size="32" font-weight="600"><tspan x="898.486" y="748.136">8.9%</tspan></text>
+<text fill="#41b883" font-size="32" font-weight="600"><tspan x="898.486" y="748.136">8.8%</tspan></text>
 <rect x="898" y="761" width="210" height="9" rx="3" fill="white" fill-opacity="0.16"/>
 <rect x="898" y="761" width="11" height="9" rx="3" fill="#41b883"/>
 </g>
 <g id="Frame 1000003131">
 <text fill="white" font-size="24" font-weight="600"><tspan x="1138.28" y="706.227">Kotlin</tspan></text>
-<text fill="#A97BFF" font-size="32" font-weight="600"><tspan x="1138.49" y="748.136">8.1%</tspan></text>
+<text fill="#A97BFF" font-size="32" font-weight="600"><tspan x="1138.49" y="748.136">8.2%</tspan></text>
 <rect x="1138" y="761" width="210" height="9" rx="3" fill="white" fill-opacity="0.16"/>
 <rect x="1138" y="761" width="10" height="9" rx="3" fill="#A97BFF"/>
 </g>
